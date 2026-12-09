@@ -138,7 +138,7 @@ class TruenumbersRestApi:
         return response.json()
 
     def get_distinct_taxonomy(self, *, numberspace, taxonomy_type, tnql='* has *', limit=1000, offset=0):
-        f"""
+        """
         Get distinct values for a taxonomy type.
 
         Args:
@@ -149,18 +149,20 @@ class TruenumbersRestApi:
             offset (int, optional): Number of results to skip.
 
         Returns:
-            dict: A JSON object containing the distinct values for the taxonomy type, for example:
-            {
-                "taxonomyType": "subject",
-                "valuestotalTruenumberCount": 100,
-                "totalTaxonomyCount": 100,
-                "taxonomy": [
-                    {
-                        "srd": "subject",
-                        "truenumberCount": 100
-                    }
-                ]
-            }
+            dict: A JSON object containing the distinct values for the taxonomy
+            type, for example::
+
+                {
+                    "taxonomyType": "subject",
+                    "totalTruenumberCount": 100,
+                    "totalTaxonomyCount": 100,
+                    "taxonomy": [
+                        {
+                            "srd": "subject",
+                            "truenumberCount": 100
+                        }
+                    ]
+                }
 
         Raises:
             ValueError: If ``numberspace`` or ``taxonomy_type`` is missing.

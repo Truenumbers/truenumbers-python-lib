@@ -7,7 +7,7 @@
 
 <table class="heading">
 <tr class="heading-text decor">
-<td class="title">&nbsp;<br><strong class="title">truenumbers_python_lib</strong> (version 0.0.25)</td>
+<td class="title">&nbsp;<br><strong class="title">truenumbers_python_lib</strong> (version 0.0.26)</td>
 </tr></table>
     <p><span class="code">Truenumbers&nbsp;Python&nbsp;library:&nbsp;clients&nbsp;for&nbsp;REST,&nbsp;Trigger,&nbsp;and&nbsp;Artifact&nbsp;APIs.<br>
 &nbsp;<br>
@@ -432,7 +432,41 @@ Example::<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id="query-id-123",<br>
 &nbsp;&nbsp;&nbsp;&nbsp;)</span></dd></dl>
 
-<dl><dt><a name="TruenumbersRestApi-get_distinct_taxonomy"><strong>get_distinct_taxonomy</strong></a>(self, *, numberspace, taxonomy_type, tnql='* has *', limit=1000, offset=0)</dt></dl>
+<dl><dt><a name="TruenumbersRestApi-get_distinct_taxonomy"><strong>get_distinct_taxonomy</strong></a>(self, *, numberspace, taxonomy_type, tnql='* has *', limit=1000, offset=0)</dt><dd><span class="code">Get&nbsp;distinct&nbsp;values&nbsp;for&nbsp;a&nbsp;taxonomy&nbsp;type.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;numberspace&nbsp;(str):&nbsp;Name&nbsp;of&nbsp;the&nbsp;numberspace&nbsp;to&nbsp;query.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;taxonomy_type&nbsp;(str):&nbsp;Type&nbsp;of&nbsp;taxonomy&nbsp;to&nbsp;query.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tnql&nbsp;(str,&nbsp;optional):&nbsp;TNQL&nbsp;query&nbsp;to&nbsp;filter&nbsp;results.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;limit&nbsp;(int,&nbsp;optional):&nbsp;Maximum&nbsp;number&nbsp;of&nbsp;results&nbsp;to&nbsp;return.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;offset&nbsp;(int,&nbsp;optional):&nbsp;Number&nbsp;of&nbsp;results&nbsp;to&nbsp;skip.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dict:&nbsp;A&nbsp;JSON&nbsp;<a href="builtins.html#object">object</a>&nbsp;containing&nbsp;the&nbsp;distinct&nbsp;values&nbsp;for&nbsp;the&nbsp;taxonomy<br>
+&nbsp;&nbsp;&nbsp;&nbsp;type,&nbsp;for&nbsp;example::<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"taxonomyType":&nbsp;"subject",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"totalTruenumberCount":&nbsp;100,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"totalTaxonomyCount":&nbsp;100,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"taxonomy":&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"srd":&nbsp;"subject",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"truenumberCount":&nbsp;100<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;``numberspace``&nbsp;or&nbsp;``taxonomy_type``&nbsp;is&nbsp;missing.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Exception:&nbsp;If&nbsp;the&nbsp;API&nbsp;response&nbsp;status&nbsp;code&nbsp;is&nbsp;&gt;=&nbsp;400.<br>
+&nbsp;<br>
+Example::<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distinct&nbsp;=&nbsp;api.<a href="#TruenumbersRestApi-get_distinct_taxonomy">get_distinct_taxonomy</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;numberspace="my_space",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;taxonomy_type="subject"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;)</span></dd></dl>
 
 <dl><dt><a name="TruenumbersRestApi-get_numberspaces"><strong>get_numberspaces</strong></a>(self)</dt><dd><span class="code">List&nbsp;all&nbsp;numberspaces&nbsp;visible&nbsp;to&nbsp;the&nbsp;current&nbsp;user.<br>
 &nbsp;<br>
