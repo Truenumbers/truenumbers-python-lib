@@ -137,6 +137,54 @@ class TruenumbersRestApi:
             raise Exception(f'Error: {response.status_code} {response.text}')
         return response.json()
 
+    def get_distinct_taxonomy(self, *, numberspace, taxonomy_type, tnql='* has *', limit=1000, offset=0):
+        f"""
+        Get distinct values for a taxonomy type.
+
+        Args:
+            numberspace (str): Name of the numberspace to query.
+            taxonomy_type (str): Type of taxonomy to query.
+            tnql (str, optional): TNQL query to filter results.
+            limit (int, optional): Maximum number of results to return.
+            offset (int, optional): Number of results to skip.
+
+        Returns:
+            dict: A JSON object containing the distinct values for the taxonomy type, for example:
+            {
+                "taxonomyType": "subject",
+                "valuestotalTruenumberCount": 100,
+                "totalTaxonomyCount": 100,
+                "taxonomy": [
+                    {
+                        "srd": "subject",
+                        "truenumberCount": 100
+                    }
+                ]
+            }
+
+        Raises:
+            ValueError: If ``numberspace`` or ``taxonomy_type`` is missing.
+            Exception: If the API response status code is >= 400.
+
+        Example::
+
+            distinct = api.get_distinct_taxonomy(
+                numberspace="my_space",
+                taxonomy_type="subject"
+            )
+        """
+        if not numberspace:
+            raise ValueError('numberspace is required')
+        if not taxonomy_type:
+            raise ValueError('taxonomy_type is required')
+        params = {'limit': limit, 'offset': offset}
+        url = f'{self.base_url}/v2/taxonomy/distinct'
+        json_payload = {'tnql': tnql, 'taxonomyType': taxonomy_type}
+        response = requests.post(url, headers=self.shared_headers, json=json_payload, params={'numberspace': numberspace, **params})
+        if response.status_code >= 400:
+            raise Exception(f'Error: {response.status_code} {response.text}')
+        return response.json()
+
     def create_numberspace(self, numberspace):
         """
         Create a new numberspace.
