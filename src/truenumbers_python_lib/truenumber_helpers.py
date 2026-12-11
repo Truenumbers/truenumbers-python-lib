@@ -156,3 +156,19 @@ def format_str_value_for_statement(value: str):
 
 def format_path_value_for_statement(value: str):
     return format_path_to_phrase(format_path_phrase_to_path(str(value))) if value else None
+
+def get_original_truestatement_from_truenumber(truenumber: dict):
+    return truenumber.get('trueStatement', '')
+
+def get_current_truestatement_from_truenumber(truenumber: dict):
+    subject = get_subject_path_phrase_from_truenumber(truenumber)
+    property = get_property_path_phrase_from_truenumber(truenumber)
+    value = truenumber.get('value', {}).get('value', '')
+    tags = truenumber.get('tags', [])
+    tag_meta = truenumber.get('tagMeta', {})
+    immutable_tags = [tag for tag in tags if tag_meta.get(tag, {}).get('immutable', False)]
+    mutable_tags = [tag for tag in tags if tag not in immutable_tags]
+    formatted_tags = ','.join([*immutable_tags, *(f'!{tag}' for tag in mutable_tags)])
+    tags_clause = f'({formatted_tags})' if formatted_tags else ''
+
+    return f'{subject} has {property} = {value} {tags_clause}'.strip()
