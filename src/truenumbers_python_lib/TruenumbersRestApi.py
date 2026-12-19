@@ -1109,3 +1109,28 @@ class TruenumbersRestApi:
         if response.status_code >= 400:
             raise Exception(f'Error: {response.status_code} {response.text}')
         return response.json()
+
+    def get_user_details(self):
+        """
+        Get the authenticated user identified by the bearer access token.
+
+        This wraps ``GET /v2/users/user``. The Authorization header on the
+        client must include a valid access token.
+
+        Returns:
+            dict: A JSON object with a ``"user"`` key containing ``"id"``,
+            ``"email"``, and optionally ``"productCode"``.
+
+        Raises:
+            Exception: If the API response status code is >= 400.
+
+        Example::
+
+            details = api.get_user_details()
+            user = details["user"]
+        """
+        url = f'{self.base_url}/v2/users/user'
+        response = requests.get(url, headers=self.shared_headers)
+        if response.status_code >= 400:
+            raise Exception(f'Error: {response.status_code} {response.text}')
+        return response.json()
